@@ -5,11 +5,11 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-public class Problem3 {
+public class Problem3Challenge {
   public static int[][] board;
   public static HashMap<Character, ArrayList<Integer>> directions;
   public static int parseInstructions(String[] instructions, int round) {
-    int x = 20000, y = 20000, output = 1000000000;
+    int x = 5000, y = 5000, output = 1000000000;
     int steps = 0;
     for (String instruction : instructions) {
       for (int i = 0; i < Integer.parseInt(instruction.substring(1)); i++) {
@@ -17,10 +17,11 @@ public class Problem3 {
         x += directions.get(instruction.charAt(0)).get(0);
         y += directions.get(instruction.charAt(0)).get(1);
         try {
-          if (board[y][x] != round && board[y][x] != 0) {
-            output = Math.min(output, Math.abs(y - 20000) + Math.abs(x - 20000));
-          }
-          board[y][x] = steps;
+          if (board[y][x] != 0 && round == 2) {
+            output = Math.min(board[y][x] + steps, output);
+          } else if (round == 1) {
+	    board[y][x] = steps;
+	  }
         } catch (Exception e) {
 
         }
@@ -30,7 +31,7 @@ public class Problem3 {
   }
 
   public static void main(String[] args) {
-    board = new int[40001][40001];
+    board = new int[10001][10001];
     directions = new HashMap<Character, ArrayList<Integer>>();
     directions.put('R', new ArrayList<Integer>(Arrays.asList(1, 0)));
     directions.put('L', new ArrayList<Integer>(Arrays.asList(-1, 0)));
