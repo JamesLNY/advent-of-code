@@ -4,7 +4,6 @@ import java.util.Scanner;
 
 public class Problem2 {
   public static void main(String[] args) {
-    long output = 0;
     String[] intcode = {};
     int[] parsedIntcode = {};
     try {
