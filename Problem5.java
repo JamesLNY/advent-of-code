@@ -1,0 +1,81 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+import java.util.ArrayList;
+
+public class Problem5 {
+  public static ArrayList<Integer> intCode;
+
+  public static Integer getValue(int mode, int parameter) {
+    int output = 0;
+    switch (mode) {
+      case 0:
+      output = intCode.get(parameter);
+      break;
+      case 1:
+      output = parameter;
+      break;
+    }
+    return output;
+  }
+
+  public static ArrayList<Integer> parseOpCode(int opCode) {
+    // A, B, C, DE
+    ArrayList<Integer> output = new ArrayList<Integer>();
+    for (int i = 10000; i >= 100; i /= 10) {
+      output.add(opCode % (i * 10) / i);
+    }
+    output.add(opCode % 100);
+    return output;
+  }
+
+  public static ArrayList<Integer> getParams(ArrayList<Integer> opCode, int numParams, int position) {
+    ArrayList<Integer> params = new ArrayList<Integer>();
+    for (int i = 0; i < numParams; i++) {
+      params.add(getValue(opCode.get(2 - i), intCode.get(position + i + 1)));
+    }
+    return params;
+  }
+
+  public static void main(String[] args) {
+    intCode = new ArrayList<Integer>();
+    try {
+      File file = new File("Input2.txt");
+      Scanner input = new Scanner(file);
+      String[] tempIntCode = (input.next()).split(",");
+      for (String s : tempIntCode) {
+        intCode.add(Integer.parseInt(s));
+      }
+      input.close();
+    } catch (FileNotFoundException ex) {
+      System.out.println("File not found");
+    }
+    // intCode.set(1, 12);
+    // intCode.set(1, 2);
+    int position = 0;
+    while (position < intCode.size()) {
+      ArrayList<Integer> opCode = parseOpCode(intCode.get(position));
+      ArrayList<Integer> params = new ArrayList<Integer>();
+      switch (opCode.get(3)) {
+        case 99:
+        position = intCode.size();
+        break;
+        case 1:
+        params = getParams(opCode, 3, position);
+        intCode.set(intCode.get(position + 3), params.get(0) + params.get(1));
+        position += 4;
+        break;
+        case 2:
+        params = getParams(opCode, 3, position);
+        intCode.set(intCode.get(position + 3), params.get(0) * params.get(1));
+        position += 4;
+        break;
+      }
+      // System.out.println(opCode);
+      // System.out.println(params);
+      // System.out.println(intCode);
+      // break;
+    }
+    System.out.println(intCode.get(0));
+  }
+}
