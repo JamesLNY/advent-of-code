@@ -2,9 +2,14 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Problem5 {
   public static ArrayList<Integer> intCode;
+  public static ArrayList<Integer> input;
+  public static ArrayList<Integer> output;
+  public static int inputPosition;
+  public static int position;
 
   public static Integer getValue(int mode, int parameter) {
     int output = 0;
@@ -39,8 +44,10 @@ public class Problem5 {
 
   public static void main(String[] args) {
     intCode = new ArrayList<Integer>();
+    input = new ArrayList<Integer>(Arrays.asList(1));
+    output = new ArrayList<Integer>();
     try {
-      File file = new File("Input2.txt");
+      File file = new File("Input5.txt");
       Scanner input = new Scanner(file);
       String[] tempIntCode = (input.next()).split(",");
       for (String s : tempIntCode) {
@@ -51,8 +58,9 @@ public class Problem5 {
       System.out.println("File not found");
     }
     // intCode.set(1, 12);
-    // intCode.set(1, 2);
-    int position = 0;
+    // intCode.set(2, 2);
+    position = 0;
+    inputPosition = 0;
     while (position < intCode.size()) {
       ArrayList<Integer> opCode = parseOpCode(intCode.get(position));
       ArrayList<Integer> params = new ArrayList<Integer>();
@@ -70,12 +78,23 @@ public class Problem5 {
         intCode.set(intCode.get(position + 3), params.get(0) * params.get(1));
         position += 4;
         break;
+        case 3:
+        params = getParams(opCode, 1, position);
+        intCode.set(intCode.get(position + 1), input.get(inputPosition));
+        inputPosition++;
+        position += 2;
+        break;
+        case 4:
+        params = getParams(opCode, 1, position);
+        output.add(params.get(0));
+        position += 2;
+        break;
       }
       // System.out.println(opCode);
       // System.out.println(params);
       // System.out.println(intCode);
       // break;
     }
-    System.out.println(intCode.get(0));
+    System.out.println(output.get(output.size() - 1));
   }
 }
