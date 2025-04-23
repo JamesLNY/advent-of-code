@@ -111,15 +111,17 @@ public class Problem5Challenge {
         params = getParams(opCode, 3, position);
         intCode.set(intCode.get(position + 3), (params.get(0) < params.get(1) ? 1 : 0));
         position += 4;
+        break;
         case 8:
         params = getParams(opCode, 3, position);
         intCode.set(intCode.get(position + 3), (params.get(0) == params.get(1) ? 1 : 0));
         position += 4;
+        break;
       }
-      System.out.println(opCode);
-      System.out.println(params);
-      System.out.println(intCode);
-      System.out.println(position);
+      // System.out.println(opCode);
+      // System.out.println(params);
+      // System.out.println(intCode);
+      // System.out.println(position);
       // break;
     }
     System.out.println(output);
