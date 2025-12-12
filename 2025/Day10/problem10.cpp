@@ -8,7 +8,7 @@
 
 using namespace std;
 
-void part1() {
+static void part1() {
 	string temp;
 	fstream input("input10.txt");
 	long long output = 0;
