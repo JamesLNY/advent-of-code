@@ -17,11 +17,11 @@ public class Problem5Challenge {
     // System.out.println(intCode);
     switch (mode) {
       case 0:
-      output = intCode.get(parameter);
-      break;
+        output = intCode.get(parameter);
+        break;
       case 1:
-      output = parameter;
-      break;
+        output = parameter;
+        break;
     }
     return output;
   }
@@ -61,67 +61,72 @@ public class Problem5Challenge {
     }
     // intCode.set(1, 12);
     // intCode.set(2, 2);
+
+    System.out.println("STARTING");
+
     position = 0;
     inputPosition = 0;
     while (position < intCode.size()) {
       ArrayList<Integer> opCode = parseOpCode(intCode.get(position));
       ArrayList<Integer> params = new ArrayList<Integer>();
+      System.out.println(opCode.get(3));
       switch (opCode.get(3)) {
         case 99:
-        position = intCode.size();
-        break;
+          position = intCode.size();
+          break;
         case 1:
-        params = getParams(opCode, 3, position);
-        intCode.set(intCode.get(position + 3), params.get(0) + params.get(1));
-        position += 4;
-        break;
+          params = getParams(opCode, 3, position);
+          intCode.set(intCode.get(position + 3), params.get(0) + params.get(1));
+          position += 4;
+          break;
         case 2:
-        params = getParams(opCode, 3, position);
-        intCode.set(intCode.get(position + 3), params.get(0) * params.get(1));
-        position += 4;
-        break;
+          params = getParams(opCode, 3, position);
+          intCode.set(intCode.get(position + 3), params.get(0) * params.get(1));
+          position += 4;
+          break;
         case 3:
-        params = getParams(opCode, 1, position);
-        intCode.set(intCode.get(position + 1), input.get(inputPosition));
-        inputPosition++;
-        position += 2;
-        break;
+          params = getParams(opCode, 1, position);
+          intCode.set(intCode.get(position + 1), input.get(inputPosition));
+          inputPosition++;
+          position += 2;
+          break;
         case 4:
-        params = getParams(opCode, 1, position);
-        output.add(params.get(0));
-        position += 2;
-        break;
+          params = getParams(opCode, 1, position);
+          output.add(params.get(0));
+          position += 2;
+          break;
         case 5:
-        params = getParams(opCode, 2, position);
-        if (params.get(0) != 0) {
-          position = params.get(1);
-        } else {
-          position += 3;
-        }
-        break;
+          params = getParams(opCode, 2, position);
+          if (params.get(0) != 0) {
+            position = params.get(1);
+          } else {
+            position += 3;
+          }
+          break;
         case 6:
-        params = getParams(opCode, 2, position);
-        if (params.get(0) == 0) {
-          position = params.get(1);
-        } else {
-          position += 3;
-        }
-        break;
+          params = getParams(opCode, 2, position);
+          if (params.get(0) == 0) {
+            position = params.get(1);
+          } else {
+            position += 3;
+          }
+          break;
         case 7:
-        params = getParams(opCode, 3, position);
-        intCode.set(intCode.get(position + 3), (params.get(0) < params.get(1) ? 1 : 0));
-        position += 4;
-        break;
+          params = getParams(opCode, 3, position);
+          intCode.set(intCode.get(position + 3), (params.get(0) < params.get(1) ? 1 : 0));
+          position += 4;
+          break;
         case 8:
-        params = getParams(opCode, 3, position);
-        intCode.set(intCode.get(position + 3), (params.get(0) == params.get(1) ? 1 : 0));
-        position += 4;
-        break;
+          params = getParams(opCode, 3, position);
+          intCode.set(intCode.get(position + 3), (params.get(0) == params.get(1) ? 1 : 0));
+          position += 4;
+          break;
       }
-      // System.out.println(opCode);
-      // System.out.println(params);
-      // System.out.println(intCode);
-      // System.out.println(position);
+      System.out.println(opCode);
+      System.out.println(params);
+      System.out.println(intCode);
+      System.out.println(position);
+      System.out.flush();
       // break;
     }
     System.out.println(output);
